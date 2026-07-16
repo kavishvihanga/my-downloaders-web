@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Generator & Live Tester</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="api-gen.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="bg-glow"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Header -->
+    <header class="header">
+      <a href="index.html" class="back-btn" title="Back to Downloader">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Back
+      </a>
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 17l6-6-6-6"></path>
+          <line x1="12" y1="19" x2="20" y2="19"></line>
+        </svg>
+        <span>API <span class="text-accent">Generator</span> & Tester</span>
+      </div>
+      <p class="tagline">Design, generate, and test APIs in real-time</p>
+    </header>
+
+    <!-- Main Split Layout -->
+    <div class="split-layout">
+      <!-- ═══ LEFT: API Generator ═══ -->
+      <div class="panel panel-left">
+        <h2 class="panel-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+          </svg>
+          API Configuration
+        </h2>
+
+        <!-- Endpoint -->
+        <div class="field">
+          <label class="field-label">Endpoint Name</label>
+          <div class="input-row">
+            <select id="gen-method" class="method-select">
+              <option value="GET">GET</option>
+              <option value="POST">POST</option>
+              <option value="PUT">PUT</option>
+              <option value="DELETE">DELETE</option>
+              <option value="PATCH">PATCH</option>
+            </select>
+            <input type="text" id="gen-endpoint" class="text-input" placeholder="/api/users" value="/api/users" />
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="field">
+          <label class="field-label">Description</label>
+          <input type="text" id="gen-desc" class="text-input" placeholder="Get a list of users" value="Get a list of users" />
+        </div>
+
+        <!-- Response Status -->
+        <div class="field">
+          <label class="field-label">Mock Response Status</label>
+          <select id="gen-status" class="text-input">
+            <option value="200">200 - OK</option>
+            <option value="201">201 - Created</option>
+            <option value="204">204 - No Content</option>
+            <option value="400">400 - Bad Request</option>
+            <option value="401">401 - Unauthorized</option>
+            <option value="404">404 - Not Found</option>
+            <option value="500">500 - Internal Server Error</option>
+          </select>
+        </div>
+
+        <!-- Response Headers -->
+        <div class="field">
+          <label class="field-label">Response Headers</label>
+          <div id="gen-headers" class="kv-list"></div>
+          <button class="btn-add" data-target="gen-headers">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add Header
+          </button>
+        </div>
+
+        <!-- Query Params -->
+        <div class="field">
+          <label class="field-label">Query Parameters</label>
+          <div id="gen-params" class="kv-list"></div>
+          <button class="btn-add" data-target="gen-params">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add Parameter
+          </button>
+        </div>
+
+        <!-- Response Body -->
+        <div class="field">
+          <label class="field-label">Mock Response Body (JSON)</label>
+          <textarea id="gen-body" class="code-textarea" rows="10" spellcheck="false">[
+  {
+    "id": 1,
+    "name": "John Doe",
+    "email": "john@example.com",
+    "role": "admin"
+  },
+  {
+    "id": 2,
+    "name": "Jane Smith",
+    "email": "jane@example.com",
+    "role": "user"
+  }
+]</textarea>
+        </div>
+
+        <button class="btn-generate" id="btn-generate">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+          </svg>
+          Generate API
+        </button>
+
+        <!-- Generated API Preview -->
+        <div class="gen-preview" id="gen-preview" hidden>
+          <div class="gen-preview-header">
+            <span class="gen-badge gen-badge-success" id="gen-badge">MOCK API READY</span>
+            <span class="gen-endpoint-text" id="gen-endpoint-text">GET /api/users</span>
+          </div>
+          <p class="gen-preview-desc" id="gen-preview-desc"></p>
+        </div>
+      </div>
+
+      <!-- ═══ RIGHT: Live Tester ═══ -->
+      <div class="panel panel-right">
+        <h2 class="panel-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          Live API Tester
+        </h2>
+
+        <!-- Request Bar -->
+        <div class="request-bar">
+          <select id="req-method" class="method-select">
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+            <option value="DELETE">DELETE</option>
+            <option value="PATCH">PATCH</option>
+          </select>
+          <input type="text" id="req-url" class="url-input" placeholder="Enter URL or use generated API..." value="/api/users" />
+          <button class="btn-send" id="btn-send">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            Send
+          </button>
+        </div>
+
+        <!-- Request Tabs -->
+        <div class="req-tabs">
+          <button class="req-tab active" data-tab="req-headers">Headers</button>
+          <button class="req-tab" data-tab="req-params">Params</button>
+          <button class="req-tab" data-tab="req-body">Body</button>
+        </div>
+
+        <!-- Request Tab Panels -->
+        <div class="req-tab-panel" id="panel-req-headers">
+          <div id="req-headers" class="kv-list"></div>
+          <button class="btn-add" data-target="req-headers">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add Header
+          </button>
+        </div>
+        <div class="req-tab-panel" id="panel-req-params" hidden>
+          <div id="req-params" class="kv-list"></div>
+          <button class="btn-add" data-target="req-params">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add Parameter
+          </button>
+        </div>
+        <div class="req-tab-panel" id="panel-req-body" hidden>
+          <textarea id="req-body" class="code-textarea" rows="6" placeholder='{"key": "value"}' spellcheck="false"></textarea>
+        </div>
+
+        <!-- Response Section -->
+        <div class="response-section" id="response-section" hidden>
+          <div class="response-header">
+            <h3 class="response-title">Response</h3>
+            <div class="response-meta">
+              <span class="status-badge" id="res-status">---</span>
+              <span class="meta-item" id="res-time">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span id="res-time-val">0ms</span>
+              </span>
+              <span class="meta-item" id="res-size">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span id="res-size-val">0 B</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Response Headers -->
+          <details class="res-headers-details">
+            <summary>Response Headers</summary>
+            <div class="res-headers-body" id="res-headers-body"></div>
+          </details>
+
+          <!-- Response Body -->
+          <div class="response-body">
+            <button class="btn-copy" id="btn-copy-response" title="Copy response">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+            <pre class="code-block"><code id="res-body-text"></code></pre>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <p>Send a request to see the response</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>API Generator & Live Tester &mdash; Built with pure HTML, CSS & JavaScript</p>
+    </footer>
+  </div>
+
+  <script src="api-gen.js"></script>
+</body>
+</html>

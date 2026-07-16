@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Downloader</title>
+  <link rel="stylesheet" href="style.css?v=13" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <div class="bg-glow"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Header -->
+    <header class="header">
+      <a href="api-generator.html" class="nav-btn" title="API Generator">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 17l6-6-6-6"></path><line x1="12" y1="19" x2="20" y2="19"></line>
+        </svg>
+        API Generator
+      </a>
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span>Video Downloader</span>
+      </div>
+      <p class="tagline">Download videos from YouTube & PH — Fast & Free</p>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="yt">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        YouTube
+      </button>
+      <button class="tab" data-tab="ph">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        PH
+      </button>
+      <button class="tab" data-tab="tt">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+        </svg>
+        TikTok
+      </button>
+    </nav>
+
+    <!-- ═══════════ YouTube Tab ═══════════ -->
+    <main class="card tab-panel active" id="panel-yt">
+      <div class="input-section">
+        <label class="input-label" for="yt-url">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          YouTube Video URL
+        </label>
+        <div class="input-group">
+          <input type="text" id="yt-url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" spellcheck="false" />
+          <button class="btn-paste" id="btn-paste" title="Paste from clipboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+        <span class="input-hint" id="url-hint"></span>
+      </div>
+
+      <div class="options-section">
+        <div class="option-group">
+          <label class="option-label" for="quality">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            Video Quality
+          </label>
+          <select id="quality">
+            <option value="1080">1080p (Full HD)</option>
+            <option value="720" selected>720p (HD)</option>
+            <option value="480">480p (SD)</option>
+            <option value="360">360p</option>
+            <option value="240">240p</option>
+            <option value="144">144p</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-download" id="btn-download">
+        <svg class="btn-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span id="btn-text">Download MP4</span>
+        <div class="btn-loader" id="btn-loader"><div class="spinner"></div></div>
+      </button>
+
+      <div class="status-area" id="status-area" hidden>
+        <div class="status-icon" id="status-icon"></div>
+        <p class="status-text" id="status-text"></p>
+      </div>
+
+      <div class="result-card" id="result-card" hidden>
+        <div class="result-info">
+          <div class="result-thumb" id="result-thumb"></div>
+          <div class="result-details">
+            <h3 class="result-title" id="result-title"></h3>
+            <p class="result-meta" id="result-meta"></p>
+          </div>
+        </div>
+        <button class="btn-save" id="btn-save" disabled>
+          <svg class="btn-save-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="save-text">Save Video</span>
+          <div class="save-loader" id="save-loader"><div class="spinner-sm"></div></div>
+        </button>
+        <div class="progress-bar" id="progress-bar" hidden>
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="progress-text" id="progress-text" hidden></p>
+      </div>
+    </main>
+
+    <!-- ═══════════ PH Tab ═══════════ -->
+    <main class="card tab-panel" id="panel-ph">
+      <!-- Direct URL Input -->
+      <div class="input-section">
+        <label class="input-label" for="ph-url">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          PH Video URL
+        </label>
+        <div class="input-group">
+          <input type="text" id="ph-url" placeholder="https://www.pornhub.com/view_video.php?viewkey=..." autocomplete="off" spellcheck="false" />
+          <button class="btn-paste" id="btn-ph-paste" title="Paste from clipboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+        <span class="input-hint" id="ph-url-hint"></span>
+      </div>
+
+      <button class="btn-download" id="btn-ph-url-download">
+        <svg class="btn-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span id="ph-url-btn-text">Get Video</span>
+        <div class="btn-loader" id="ph-url-btn-loader"><div class="spinner"></div></div>
+      </button>
+
+      <!-- Divider -->
+      <div class="ph-divider">
+        <span>OR</span>
+      </div>
+
+      <!-- Search -->
+      <div class="input-section">
+        <label class="input-label" for="ph-query">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          Search PH Videos
+        </label>
+        <div class="input-group">
+          <input type="text" id="ph-query" placeholder="Enter search keyword..." autocomplete="off" spellcheck="false" />
+        </div>
+      </div>
+
+      <button class="btn-search" id="btn-ph-search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span id="ph-search-text">Search</span>
+        <div class="btn-loader" id="ph-search-loader"><div class="spinner"></div></div>
+      </button>
+
+      <!-- PH Status -->
+      <div class="status-area" id="ph-status-area" hidden>
+        <div class="status-icon" id="ph-status-icon"></div>
+        <p class="status-text" id="ph-status-text"></p>
+      </div>
+
+      <!-- Search Results Grid -->
+      <div class="ph-results" id="ph-results" hidden></div>
+
+      <!-- PH Download Section (shown after clicking a result) -->
+      <div class="ph-download-section" id="ph-dl-section" hidden>
+        <div class="ph-dl-header">
+          <button class="btn-back" id="btn-ph-back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Back to results
+          </button>
+        </div>
+        <div class="ph-dl-card">
+          <div class="ph-dl-thumb" id="ph-dl-thumb"></div>
+          <h3 class="ph-dl-title" id="ph-dl-title"></h3>
+        </div>
+        <div class="ph-quality-list" id="ph-quality-list"></div>
+
+        <div class="status-area" id="ph-dl-status-area" hidden>
+          <div class="status-icon" id="ph-dl-status-icon"></div>
+          <p class="status-text" id="ph-dl-status-text"></p>
+        </div>
+
+        <div class="progress-bar" id="ph-progress-bar" hidden>
+          <div class="progress-fill" id="ph-progress-fill"></div>
+        </div>
+        <p class="progress-text" id="ph-progress-text" hidden></p>
+      </div>
+    </main>
+
+    <!-- ═══════════ TikTok Tab ═══════════ -->
+    <main class="card tab-panel" id="panel-tt">
+      <div class="input-section">
+        <label class="input-label" for="tt-url">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          TikTok Video URL
+        </label>
+        <div class="input-group">
+          <input type="text" id="tt-url" placeholder="https://www.tiktok.com/@user/video/123..." autocomplete="off" spellcheck="false" />
+          <button class="btn-paste" id="btn-tt-paste" title="Paste from clipboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+        <span class="input-hint" id="tt-url-hint"></span>
+      </div>
+
+      <button class="btn-download btn-tt-download" id="btn-tt-fetch">
+        <svg class="btn-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span id="tt-fetch-text">Fetch Video</span>
+        <div class="btn-loader" id="tt-fetch-loader"><div class="spinner"></div></div>
+      </button>
+
+      <!-- Status -->
+      <div class="status-area" id="tt-status-area" hidden>
+        <div class="status-icon" id="tt-status-icon"></div>
+        <p class="status-text" id="tt-status-text"></p>
+      </div>
+
+      <!-- Video Info + Download Options -->
+      <div class="tt-result" id="tt-result" hidden>
+        <div class="tt-card">
+          <div class="tt-thumb" id="tt-thumb"></div>
+          <div class="tt-info">
+            <h3 class="tt-title" id="tt-title"></h3>
+            <div class="tt-meta" id="tt-meta"></div>
+          </div>
+        </div>
+
+        <div class="tt-options">
+          <button class="tt-option-btn tt-no-wm" id="tt-dl-no-wm">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>No Watermark</span>
+            <span class="tt-opt-size" id="tt-size-no-wm"></span>
+          </button>
+          <button class="tt-option-btn tt-hd" id="tt-dl-hd">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>HD Quality</span>
+            <span class="tt-opt-size" id="tt-size-hd"></span>
+          </button>
+          <button class="tt-option-btn tt-wm" id="tt-dl-wm">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>With Watermark</span>
+            <span class="tt-opt-size" id="tt-size-wm"></span>
+          </button>
+          <button class="tt-option-btn tt-audio" id="tt-dl-audio">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+            <span>Audio Only</span>
+            <span class="tt-opt-size" id="tt-size-audio"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-bar" id="tt-progress-bar" hidden>
+        <div class="progress-fill" id="tt-progress-fill"></div>
+      </div>
+      <p class="progress-text" id="tt-progress-text" hidden></p>
+    </main>
+
+    <footer class="footer">
+      <p>Powered by <span class="accent">asitha.top</span> API</p>
+    </footer>
+  </div>
+
+  <script src="app.js?v=13"></script>
+</body>
+</html>
